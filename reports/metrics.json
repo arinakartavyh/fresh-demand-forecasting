@@ -1,0 +1,392 @@
+{
+  "data": {
+    "rows": 4850000,
+    "series": 50000,
+    "stores": 898,
+    "products": 865,
+    "train_days": 90,
+    "test_days": 7,
+    "train_period": [
+      "2024-03-28",
+      "2024-06-25"
+    ],
+    "test_period": [
+      "2024-06-26",
+      "2024-07-02"
+    ],
+    "share_days_with_stockout": 0.442668,
+    "share_days_full_stockout": 0.040398,
+    "mean_stockout_hours_when_stockout": 7.184484384083181
+  },
+  "recovery_simulation": {
+    "n_days": 206562,
+    "methods": {
+      "observed_sales": {
+        "wape": 0.3843588877678266,
+        "bias": -0.3843588850711225
+      },
+      "category_profile_only": {
+        "wape": 0.2117319542839167,
+        "bias": -0.01094320578342131
+      },
+      "series_profile_no_shrinkage": {
+        "wape": 0.20511423595082767,
+        "bias": -0.008692580638325483
+      },
+      "series_profile_shrinkage_10": {
+        "wape": 0.20500761414335092,
+        "bias": -0.009752545892081105
+      }
+    },
+    "by_coverage": [
+      {
+        "coverage": "<15%",
+        "share_of_days": 0.12195369913149563,
+        "wape_observed": 0.9319994838115523,
+        "wape_recovered": 0.3754742680085327
+      },
+      {
+        "coverage": "15-50%",
+        "share_of_days": 0.2130546760778846,
+        "wape_observed": 0.6129265801286384,
+        "wape_recovered": 0.34937158719623357
+      },
+      {
+        "coverage": "50-80%",
+        "share_of_days": 0.33800989533408854,
+        "wape_observed": 0.329585922803533,
+        "wape_recovered": 0.18445379935510997
+      },
+      {
+        "coverage": "80-95%",
+        "share_of_days": 0.2308749915279674,
+        "wape_observed": 0.12073410802364157,
+        "wape_recovered": 0.0873317914365535
+      },
+      {
+        "coverage": "95-100%",
+        "share_of_days": 0.09610673792856382,
+        "wape_observed": 0.03103511077205702,
+        "wape_recovered": 0.035308710899118696
+      }
+    ]
+  },
+  "best_rounds": {
+    "sales": 139,
+    "demand": 285
+  },
+  "forecast": {
+    "naive_same_weekday_last_week": {
+      "in_stock_days": {
+        "wape": 0.38909002668571324,
+        "bias": -0.00767665554399969
+      },
+      "all_days_vs_observed_sales": {
+        "wape": 0.41831405476892236,
+        "bias": 0.0027725557273386714
+      },
+      "all_days_vs_recovered_demand": {
+        "wape": 0.41610764105783815,
+        "bias": -0.16945485633768145
+      }
+    },
+    "mean_last_7_days_sales": {
+      "in_stock_days": {
+        "wape": 0.32530299262135837,
+        "bias": -0.013025940499475785
+      },
+      "all_days_vs_observed_sales": {
+        "wape": 0.3611881984970131,
+        "bias": 0.0027725557273386744
+      },
+      "all_days_vs_recovered_demand": {
+        "wape": 0.36572688636883943,
+        "bias": -0.16945485633768148
+      }
+    },
+    "mean_last_7_days_recovered_demand": {
+      "in_stock_days": {
+        "wape": 0.3616746759667032,
+        "bias": 0.16628008407550524
+      },
+      "all_days_vs_observed_sales": {
+        "wape": 0.4169282941478814,
+        "bias": 0.21824520335504147
+      },
+      "all_days_vs_recovered_demand": {
+        "wape": 0.3540988832191319,
+        "bias": 0.00901010070279725
+      }
+    },
+    "lightgbm_target_sales": {
+      "in_stock_days": {
+        "wape": 0.3125706194086646,
+        "bias": -0.10891816202198466
+      },
+      "all_days_vs_observed_sales": {
+        "wape": 0.3371989742994838,
+        "bias": -0.08196906640941948
+      },
+      "all_days_vs_recovered_demand": {
+        "wape": 0.3620942697422332,
+        "bias": -0.23964200129868599
+      }
+    },
+    "lightgbm_target_demand": {
+      "in_stock_days": {
+        "wape": 0.2987592118620756,
+        "bias": 0.04887989310095935
+      },
+      "all_days_vs_observed_sales": {
+        "wape": 0.34492038778571205,
+        "bias": 0.1125568656878518
+      },
+      "all_days_vs_recovered_demand": {
+        "wape": 0.309810851115516,
+        "bias": -0.07852613579457995
+      }
+    }
+  },
+  "forecast_bootstrap_in_stock_days": {
+    "lightgbm_demand_minus_lightgbm_sales_wape": {
+      "diff": -0.013811407546588982,
+      "ci95": [
+        -0.015788488295973922,
+        -0.011873516110809857
+      ],
+      "share_boot_a_better": 1.0
+    },
+    "lightgbm_demand_minus_mean_last_7_days_sales_wape": {
+      "diff": -0.0265437807592829,
+      "ci95": [
+        -0.028878489848232575,
+        -0.024057672422639384
+      ],
+      "share_boot_a_better": 1.0
+    }
+  },
+  "test_in_stock_day_share": 0.5901771428571428,
+  "feature_importance_gain_demand_model": {
+    "same_dow_mean_4": 0.40519134716089134,
+    "mean_7": 0.18094938381094916,
+    "mean_14": 0.13623441216425494,
+    "mean_28": 0.07317279766053303,
+    "product_id": 0.049209069274278275,
+    "lag_7": 0.04873807826261589,
+    "discount_vs_28": 0.02985160505513065,
+    "store_id": 0.020249401255933063,
+    "third_category_id": 0.013498163939045635,
+    "dow": 0.011759649959892341,
+    "holiday_flag": 0.006131293820563646,
+    "discount": 0.005575971500980936,
+    "avg_temperature": 0.0035640783408090065,
+    "precpt": 0.003006148536117221,
+    "avg_humidity": 0.0021017138453207555
+  },
+  "newsvendor": {
+    "margin_30": {
+      "critical_ratio": 0.3,
+      "policies": {
+        "point_forecast_sales_model": {
+          "in_stock_days": {
+            "cost_per_100_units": 13.450167729993536,
+            "fill_rate": 0.7892556092846754,
+            "writeoff_share": 0.11427258906364583,
+            "stockout_day_share": 0.5357519776144692
+          },
+          "all_days_recovered_demand": {
+            "cost_per_100_units": 13.311873461137939,
+            "fill_rate": 0.6991318644795403,
+            "writeoff_share": 0.08052277259704954,
+            "stockout_day_share": 0.6689171428571429
+          },
+          "pinball_in_stock_days": 0.16639422572539267
+        },
+        "point_forecast_demand_model": {
+          "in_stock_days": {
+            "cost_per_100_units": 15.915558455122966,
+            "fill_rate": 0.8750603406194418,
+            "writeoff_share": 0.16571921496905517,
+            "stockout_day_share": 0.3779494776386751
+          },
+          "all_days_recovered_demand": {
+            "cost_per_100_units": 13.920019839884201,
+            "fill_rate": 0.805831506544952,
+            "writeoff_share": 0.1254971650880034,
+            "stockout_day_share": 0.5146571428571428
+          },
+          "pinball_in_stock_days": 0.19689397777708498
+        },
+        "quantile_0.3_demand_model": {
+          "in_stock_days": {
+            "cost_per_100_units": 12.012974169079552,
+            "fill_rate": 0.7616988760769584,
+            "writeoff_share": 0.08359747703798621,
+            "stockout_day_share": 0.6381715901279035
+          },
+          "all_days_recovered_demand": {
+            "cost_per_100_units": 12.577328270282534,
+            "fill_rate": 0.6844219193291642,
+            "writeoff_share": 0.0609567835560018,
+            "stockout_day_share": 0.7362342857142857
+          },
+          "pinball_in_stock_days": 0.14861446902745018
+        }
+      },
+      "bootstrap_in_stock_days_cost_per_unit": {
+        "quantile_0.3_demand_model_minus_point_forecast_sales_model": {
+          "diff": -0.014371935609139866,
+          "ci95": [
+            -0.014933704962682745,
+            -0.01380840856166909
+          ],
+          "share_boot_a_better": 1.0
+        },
+        "quantile_0.3_demand_model_minus_point_forecast_demand_model": {
+          "diff": -0.03902584286043416,
+          "ci95": [
+            -0.04046865494648265,
+            -0.03753186342516153
+          ],
+          "share_boot_a_better": 1.0
+        }
+      }
+    },
+    "margin_50": {
+      "critical_ratio": 0.5,
+      "policies": {
+        "point_forecast_sales_model": {
+          "in_stock_days": {
+            "cost_per_100_units": 15.628530970433228,
+            "fill_rate": 0.7892556092846754,
+            "writeoff_share": 0.11427258906364583,
+            "stockout_day_share": 0.5357519776144692
+          },
+          "all_days_recovered_demand": {
+            "cost_per_100_units": 18.10471348711166,
+            "fill_rate": 0.6991318644795403,
+            "writeoff_share": 0.08052277259704954,
+            "stockout_day_share": 0.6689171428571429
+          },
+          "pinball_in_stock_days": 0.1933431138000988
+        },
+        "point_forecast_demand_model": {
+          "in_stock_days": {
+            "cost_per_100_units": 14.93796059310378,
+            "fill_rate": 0.8750603406194418,
+            "writeoff_share": 0.16571921496905517,
+            "stockout_day_share": 0.3779494776386751
+          },
+          "all_days_recovered_demand": {
+            "cost_per_100_units": 15.4905425557758,
+            "fill_rate": 0.805831506544952,
+            "writeoff_share": 0.1254971650880034,
+            "stockout_day_share": 0.5146571428571428
+          },
+          "pinball_in_stock_days": 0.18479995466994267
+        },
+        "quantile_0.5_demand_model": {
+          "in_stock_days": {
+            "cost_per_100_units": 14.53945125528809,
+            "fill_rate": 0.8545033546206525,
+            "writeoff_share": 0.14532206403270956,
+            "stockout_day_share": 0.44070061289104484
+          },
+          "all_days_recovered_demand": {
+            "cost_per_100_units": 15.773476388368406,
+            "fill_rate": 0.7796829615048997,
+            "writeoff_share": 0.10876615618141479,
+            "stockout_day_share": 0.5719171428571429
+          },
+          "pinball_in_stock_days": 0.1798699304470988
+        }
+      },
+      "bootstrap_in_stock_days_cost_per_unit": {
+        "quantile_0.5_demand_model_minus_point_forecast_sales_model": {
+          "diff": -0.010890797151451416,
+          "ci95": [
+            -0.011674208340949004,
+            -0.010034153682919203
+          ],
+          "share_boot_a_better": 1.0
+        },
+        "quantile_0.5_demand_model_minus_point_forecast_demand_model": {
+          "diff": -0.003985093378156926,
+          "ci95": [
+            -0.004563525780645287,
+            -0.003324516860153124
+          ],
+          "share_boot_a_better": 1.0
+        }
+      }
+    },
+    "margin_70": {
+      "critical_ratio": 0.7,
+      "policies": {
+        "point_forecast_sales_model": {
+          "in_stock_days": {
+            "cost_per_100_units": 17.806894210872922,
+            "fill_rate": 0.7892556092846754,
+            "writeoff_share": 0.11427258906364583,
+            "stockout_day_share": 0.5357519776144692
+          },
+          "all_days_recovered_demand": {
+            "cost_per_100_units": 22.89755351308538,
+            "fill_rate": 0.6991318644795403,
+            "writeoff_share": 0.08052277259704954,
+            "stockout_day_share": 0.6689171428571429
+          },
+          "pinball_in_stock_days": 0.22029200187480494
+        },
+        "point_forecast_demand_model": {
+          "in_stock_days": {
+            "cost_per_100_units": 13.960362731084594,
+            "fill_rate": 0.8750603406194418,
+            "writeoff_share": 0.16571921496905517,
+            "stockout_day_share": 0.3779494776386751
+          },
+          "all_days_recovered_demand": {
+            "cost_per_100_units": 17.061065271667395,
+            "fill_rate": 0.805831506544952,
+            "writeoff_share": 0.1254971650880034,
+            "stockout_day_share": 0.5146571428571428
+          },
+          "pinball_in_stock_days": 0.17270593156280034
+        },
+        "quantile_0.7_demand_model": {
+          "in_stock_days": {
+            "cost_per_100_units": 13.431907955252244,
+            "fill_rate": 0.9246426372263221,
+            "writeoff_share": 0.22723572402903994,
+            "stockout_day_share": 0.245049912374977
+          },
+          "all_days_recovered_demand": {
+            "cost_per_100_units": 15.196743935645397,
+            "fill_rate": 0.8622973423807434,
+            "writeoff_share": 0.17684316618541507,
+            "stockout_day_share": 0.38371714285714287
+          },
+          "pinball_in_stock_days": 0.16616833106437504
+        }
+      },
+      "bootstrap_in_stock_days_cost_per_unit": {
+        "quantile_0.7_demand_model_minus_point_forecast_sales_model": {
+          "diff": -0.043749862556206824,
+          "ci95": [
+            -0.045299294931387804,
+            -0.04223954498975426
+          ],
+          "share_boot_a_better": 1.0
+        },
+        "quantile_0.7_demand_model_minus_point_forecast_demand_model": {
+          "diff": -0.00528454775832349,
+          "ci95": [
+            -0.006127622421587491,
+            -0.004325783952720349
+          ],
+          "share_boot_a_better": 1.0
+        }
+      }
+    }
+  }
+}
