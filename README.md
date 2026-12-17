@@ -1,5 +1,7 @@
 # Fresh Demand Forecasting with Stockout Censoring
 
+[![tests](https://github.com/arinakartavyh/fresh-demand-forecasting/actions/workflows/tests.yml/badge.svg)](https://github.com/arinakartavyh/fresh-demand-forecasting/actions/workflows/tests.yml)
+
 Daily demand forecasting and order quantity optimisation for perishable goods, using
 FreshRetailNet-50K: 50,000 store-product series with hourly sales and hourly stock status.
 
@@ -171,7 +173,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/download_data.py --data-dir data      # ~115 MB
 python scripts/run_pipeline.py --data-dir data --out reports
-pytest
+pytest                                               # unit tests, no data needed
 ```
 
 The full pipeline runs in about 6 minutes on a 4-core machine with 16 GB RAM.
